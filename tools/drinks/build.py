@@ -220,7 +220,7 @@ def head(root, title, desc, canonical, ld, og_image=None, og_alt=None, og_size=(
 <script type="application/ld+json">%s</script>
 </head>
 <body data-root="%s" class="drinks no-tabs">
-<header class="top"><a class="logo" href="%sindex.html">Tipsy<span>Play</span></a><nav><a href="%sgames/">Games</a><a href="%sdrinks/" aria-current="page">Drinks</a><a href="%sblog/">Blog</a><a href="%sresponsible.html">Play responsibly</a></nav></header>
+<header class="top"><a class="logo" href="%s">Tipsy<span>Play</span></a><nav><a href="%sgames/">Games</a><a href="%sdrinks/" aria-current="page">Drinks</a><a href="%sblog/">Blog</a><a href="%sresponsible.html">Play responsibly</a></nav></header>
 <main>
 """ % (GTAG, e(desc), e(title), canonical, e(title), e(desc), canonical, img, og_size[0], og_size[1], alt, e(title), e(desc), img, alt,
        root, root, root, root, STYLES_V, root, CSS_V, json.dumps(ld, ensure_ascii=False), root, root, root, root, root, root))
@@ -284,7 +284,7 @@ def recipe_page(d, by_type):
     more = [siblings[(i + k) % len(siblings)] for k in (1, 2, 3, 4)]
     games = "".join('<a class="chip" href="%sgames/%s.html">%s</a>' % (root, g, e(GAMES[g])) for g in d.games)
     body = """<section class="entry" id="top">
-<p class="crumbs"><a href="%sindex.html">Home</a> / <a href="./">Drinks</a> / <a href="%s/">%s</a></p>
+<p class="crumbs"><a href="%s">Home</a> / <a href="./">Drinks</a> / <a href="%s/">%s</a></p>
 <h1>%s</h1>
 <p class="lede">%s</p>
 <div class="tags"><span class="tag">⏱ %s</span><span class="tag">%s</span><span class="tag">%s</span><span class="tag">%s</span></div>
@@ -334,7 +334,7 @@ def type_page(t, rows):
                  '<button type="button" class="chip" data-base="all" aria-pressed="true">All</button>%s</div>'
                  % "".join('<button type="button" class="chip" data-base="%s" aria-pressed="false">%s</button>' % (b, BASES[b]) for b in bases))
     body = """<section class="entry" id="top">
-<p class="crumbs"><a href="%sindex.html">Home</a> / <a href="../">Drinks</a></p>
+<p class="crumbs"><a href="%s">Home</a> / <a href="../">Drinks</a></p>
 <h1>%s</h1>
 <p class="lede">%s</p>
 <p class="age"><strong>You must be of legal drinking age in your location.</strong></p>
@@ -373,7 +373,7 @@ def hub_page(drinks, by_type):
                      % (t[1], root, t[1], len(by_type[t[0]]), e(t[2]), e(", ".join(d.name for d in by_type[t[0]][:3]))))
     az = sorted(drinks, key=lambda d: d.name.lower())
     body = """<section class="entry" id="top">
-<p class="crumbs"><a href="%sindex.html">Home</a></p>
+<p class="crumbs"><a href="%s">Home</a></p>
 <h1>Drink Recipes for Game Night</h1>
 <p class="lede">100 drinks you can make at home, sorted by type. Every recipe has an alcohol-free version.</p>
 <p class="age"><strong>You must be of legal drinking age in your location.</strong></p>
