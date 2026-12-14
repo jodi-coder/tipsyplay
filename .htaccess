@@ -42,6 +42,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^games/?$ /games/no-props/ [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} ^category=no-props$
   RewriteRule ^games/index\.html$ /games/no-props/ [R=301,L,QSD]
+  # Redirect only explicitly requested directory index files (not internal DirectoryIndex rewrites).
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html[?\s] [NC]
+  RewriteRule ^((?:.*/)?)index\.html$ /$1 [R=301,L,NE]
   RewriteCond %{REQUEST_URI} /$
   RewriteRule ^ - [E=NO_CACHE:1]
 </IfModule>
