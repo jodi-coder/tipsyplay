@@ -11,6 +11,22 @@ errors, warnings = [], []
 def report(path, message, hard=True):
     (errors if hard else warnings).append(f"{path}: {message}")
 
+def read_page(path):
+    raw = path.read_bytes()
+    try:
+        return Page(raw.decode("utf-8-sig"))
+    except UnicodeDecodeError:
+        for bom, encoding in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"), (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")):
+            if raw.startswith(bom):
+                try:
+                    source = raw.decode(encoding)
+                except UnicodeDecodeError:
+                    break
+                report(path.relative_to(ROOT), f"HTML uses {encoding}; normalize to UTF-8", False)
+                return Page(source)
+        report(path.relative_to(ROOT), "Invalid UTF-8 HTML without a supported BOM; normalize encoding")
+        return None
+
 class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
@@ -64,7 +80,8 @@ def main():
             report(url, "Sitemap target missing"); continue
         if not url.startswith(ORIGIN + "/") or url.endswith("/index.html"):
             report(url, "Non-preferred sitemap URL")
-        page = Page(p.read_text(encoding="utf-8"))
+        page = read_page(p)
+        if page is None: continue
         if len(page.title) != 1 or not page.title[0]: report(url, "Missing or multiple titles")
         else:
             key = page.title[0].casefold()
@@ -97,7 +114,8 @@ def main():
         canonical_url = ORIGIN + "/" + p.relative_to(ROOT).as_posix()
         if canonical_url.endswith("/index.html"): canonical_url = canonical_url[:-len("index.html")]
         if canonical_url in urls: continue
-        page = Page(p.read_text(encoding="utf-8"))
+        page = read_page(p)
+        if page is None: continue
         if page.canonical == [canonical_url] and not any("noindex" in v.lower() for v in page.robots):
             report(p.relative_to(ROOT), "Self-canonical page absent from sitemap", False)
     for w in sorted(set(warnings)): print("WARN", w)
