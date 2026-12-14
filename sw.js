@@ -25,7 +25,7 @@ self.addEventListener("fetch",function(e){
  if(url.pathname.endsWith("/sw.js"))return;
  if(url.pathname.endsWith("/frenzy-word.php"))return;
  if(isHTML(e.request)){
-  e.respondWith(fetch(e.request).then(function(res){return put(e.request,res)}).catch(function(){return caches.match(e.request).then(function(r){return r||caches.match("./")})}));
+  e.respondWith(fetch(e.request).then(function(res){return put(e.request,res)}).catch(function(){return caches.match(e.request).then(function(r){return r||new Response("Offline. Reconnect or reopen a previously visited page.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}})})}));
   return;
  }
  var ignore=versioned(e.request)?false:true;
