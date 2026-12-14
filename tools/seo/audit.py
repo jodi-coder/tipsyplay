@@ -70,7 +70,7 @@ def local(url):
 
 def main():
     tree = ET.parse(ROOT / "sitemap.xml")
-    urls = [e.text.strip() for e in tree.findall(".//{*}loc") if e.text]
+    urls = [e.text.strip() for e in tree.findall("./{*}url/{*}loc") if e.text]
     if not urls: report("sitemap.xml", "No URLs")
     if len(urls) != len(set(urls)): report("sitemap.xml", "Duplicate URLs")
     titles = {}
